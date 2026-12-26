@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="docs/project-cover.svg" alt="TF-IDF Distance Experiment project cover" width="100%">
+</div>
+
 # Performance Evaluation of Cosine Distance and Traditional Distance Metrics for TF-IDF-Based Text Classification
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21531416.svg)](https://doi.org/10.5281/zenodo.21531416)
