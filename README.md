@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21531416.svg)](https://doi.org/10.5281/zenodo.21531416)
 
-This repository contains the source code, datasets, and experimental results for the research paper:
+This repository contains the source code and archived experimental results for the research paper:
 
 **Performance Evaluation of Cosine Distance and Traditional Distance Metrics for TF-IDF-Based Text Classification**
 
@@ -27,22 +27,16 @@ The experiments are conducted on the public **20 Newsgroups** dataset using **Sc
 
 ## Dataset
 
-The dataset is downloaded automatically from **Scikit-learn** during the first execution.
-
-Selected categories:
+The script downloads the selected categories from the public 20 Newsgroups dataset through scikit-learn on first execution:
 
 * `comp.graphics`
 * `rec.sport.baseball`
 * `sci.med`
 * `talk.politics.guns`
 
-Dataset Statistics:
+The checked-in `cosineDis.py` currently uses the scikit-learn **training subset**, removes headers, footers and quoted replies, drops empty texts, and then applies a stratified 70/30 split (random seed 42). The vocabulary is fitted only on the training portion; k = 5.
 
-* Total Documents: **2,256**
-* Training Samples: **1,579**
-* Testing Samples: **677**
-
-Headers, footers, and quoted replies are removed to ensure classification is based only on document content.
+The archived research description reports 2,256 documents (1,579 train and 677 test). That description does **not** match the current script's split procedure exactly. Treat the committed results below as archived results, not as a verified reproduction by this version of the script. This documentation change does not alter the experiment or the archived scores.
 
 ---
 
@@ -56,17 +50,28 @@ git clone https://github.com/Ayazahmad01/Cosine_Dist_Experiment.git
 cd Cosine_Dist_Experiment
 ```
 
-Install dependencies:
+Use Python 3.12 and an isolated environment.
 
 ```bash
-pip install -r requirements.txt
+python -m venv .venv
 ```
 
-Run the experiment:
+Activate on Windows (PowerShell): `.venv\Scripts\Activate.ps1`. On macOS/Linux: `source .venv/bin/activate`.
 
 ```bash
-python twenty_newsgroups_experiment.py
+python -m pip install -r requirements.txt
+python smoke_test.py
 ```
+
+The smoke test runs on a small synthetic dataset without a network request and checks all four metrics plus CSV/chart output. It is not a reproduction of the paper.
+
+Run the full experiment (first run requires a dataset download):
+
+```bash
+python cosineDis.py
+```
+
+The script writes the two output files to the working directory. If you want to preserve the archived outputs, run it from a separate output directory (for example `mkdir run; cd run; python ../cosineDis.py` on macOS/Linux).
 
 ---
 
@@ -79,7 +84,7 @@ The experiment generates:
 
 ---
 
-## Experimental Results
+## Archived Experimental Results
 
 | Distance Metric | Accuracy | Precision | Recall | F1-Score |
 | --------------- | -------: | --------: | -----: | -------: |
@@ -102,7 +107,7 @@ The experiment generates:
 
 Jaccard Distance is computed on binarized TF-IDF features because it is defined for set-based representations.
 
-Results may vary slightly depending on the Scikit-learn version.
+The dependency versions in `requirements.txt` were verified with the offline smoke test on Python 3.12.16. The full dataset experiment was not rerun during this documentation update, so the archived numerical findings are not changed or independently reproduced.
 
 ---
 
